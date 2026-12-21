@@ -3,8 +3,8 @@
 
   const CONFIG = {
     // Leave empty for localStorage demo mode. For production, configure Supabase and use Auth/RLS.
-    supabaseUrl: "",
-    supabaseAnonKey: "",
+    supabaseUrl: "https://xwmdkqdpkvdqhammetxu.supabase.co",
+    supabaseAnonKey: "sb_publishable_B16aULmEsGE_Ikr7Prb3TQ__yiVtJ5K",
     // Demo-only password; this is not authentication and must not protect real submissions.
     demoPassword: "treehole2026"
   };
