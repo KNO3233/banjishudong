@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f3ec" />
+    <meta name="description" content="一个温柔、安全的班级树洞，记录心情，也寄出祝福。" />
+    <link rel="icon" href="data:," />
+    <title>心语树洞 · 班级学期记忆</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="心语树洞首页">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>心语树洞</span>
+        </a>
+        <button class="button button-quiet admin-open" type="button">心理委员入口</button>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span><span id="term-label">2026 · 温柔收尾</span></p>
+            <h1 id="hero-title">我是vifu，<br /><span>为你带来治愈瞬间</span></h1>
+            <p class="hero-description">这里没有标准答案。写下这一学期的心情、感谢，或想对未来说的话。愿每一份真诚，都被好好接住。</p>
+            <a class="button button-primary hero-cta" href="#write">留下一封心情信 <span aria-hidden="true">↗</span></a>
+            <div class="term-note"><span class="note-icon" aria-hidden="true">☼</span><span id="countdown">每一段旅程，都值得好好告别。</span></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="moon"></div>
+            <span class="star star-one">✦</span><span class="star star-two">✧</span><span class="star star-three">·</span>
+            <div class="hill hill-back"></div><div class="hill hill-front"></div>
+            <div class="tree">
+              <span class="tree-top"></span><span class="tree-mid"></span><span class="tree-trunk"></span>
+              <span class="tree-leaf leaf-one">♡</span><span class="tree-leaf leaf-two">✦</span>
+            </div>
+            <div class="art-caption">给心灵留一片<br />可以停靠的地方</div>
+          </div>
+          <div class="hero-stats" aria-label="树洞统计">
+            <div><strong id="entry-count">0</strong><span>份心情已抵达</span></div>
+            <div class="stat-divider"></div>
+            <div><strong>1</strong><span>个温暖的班级</span></div>
+          </div>
+        </section>
+
+        <section class="wall-section" id="wall" aria-labelledby="wall-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">A LITTLE PIECE OF US</p>
+              <h2 id="wall-title">树洞来信</h2>
+              <p class="section-subtitle">每一份分享，都让我们更靠近彼此一点。</p>
+            </div>
+            <span class="wall-sparkle" aria-hidden="true">✳</span>
+          </div>
+          <div class="filters" role="group" aria-label="按心情标签筛选" id="wall-filters">
+            <button class="filter-chip active" type="button" data-filter="全部">全部来信</button>
+            <button class="filter-chip" type="button" data-filter="学习">☁ 学习</button>
+            <button class="filter-chip" type="button" data-filter="人际">♡ 人际</button>
+            <button class="filter-chip" type="button" data-filter="情绪">☼ 情绪</button>
+            <button class="filter-chip" type="button" data-filter="感谢">✿ 感谢</button>
+            <button class="filter-chip" type="button" data-filter="寄语">✉ 寄语</button>
+          </div>
+          <div class="letter-grid" id="letter-grid" aria-live="polite"></div>
+          <div class="empty-state" id="empty-state">
+            <span class="empty-icon" aria-hidden="true">✉</span>
+            <h3>第一封来信，等你开启</h3>
+            <p>写下此刻的心情吧。只有你选择公开的内容，才会出现在这里。</p>
+            <a href="#write" class="text-link">去写一封信 <span aria-hidden="true">→</span></a>
+          </div>
+        </section>
+
+        <section class="write-section" id="write" aria-labelledby="write-title">
+          <div class="write-intro">
+            <p class="eyebrow">A LETTER TO YOURSELF</p>
+            <h2 id="write-title">写给树洞的一封信</h2>
+            <p>不用完美表达，真实就很好。你可以选择匿名，也可以留下名字。</p>
+            <div class="privacy-note"><span aria-hidden="true">⌑</span><span>你的分享由你决定是否公开，默认仅心理委员可见。</span></div>
+            <div class="flower-doodle" aria-hidden="true">✿</div>
+          </div>
+          <form id="entry-form" class="entry-form">
+            <fieldset class="identity-field">
+              <legend>你想怎样署名？</legend>
+              <div class="identity-options">
+                <label class="identity-option selected" data-identity="anonymous">
+                  <input type="radio" name="identity" value="anonymous" checked />
+                  <span class="option-icon">☾</span><span><strong>匿名分享</strong><small>给自己一个小小代号</small></span>
+                </label>
+                <label class="identity-option" data-identity="named">
+                  <input type="radio" name="identity" value="named" />
+                  <span class="option-icon">♡</span><span><strong>留下名字</strong><small>让大家知道是你</small></span>
+                </label>
+              </div>
+              <div class="name-row hidden" id="name-row">
+                <label class="sr-only" for="display-name">昵称</label>
+                <input id="display-name" name="displayName" type="text" maxlength="24" placeholder="输入你的名字或昵称" autocomplete="nickname" />
+                <label class="checkbox-label"><input id="show-name" type="checkbox" /> <span>公开显示我的名字</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field-block">
+              <label class="field-label" for="message">此刻，你想说些什么？ <span>必填</span></label>
+              <textarea id="message" name="message" maxlength="800" required placeholder="可以是这学期的一件小事、一句感谢，或一个还没说出口的心愿……" rows="5"></textarea>
+              <div class="field-foot"><span>请温柔表达，不写他人的隐私信息</span><span id="char-count">0 / 800</span></div>
+            </div>
+
+            <fieldset class="mood-field">
+              <legend>给这封信选个标签 <span>可多选</span></legend>
+              <div class="mood-options">
+                <label><input type="checkbox" name="tags" value="学习" /><span>📚 学习</span></label>
+                <label><input type="checkbox" name="tags" value="人际" /><span>🌿 人际</span></label>
+                <label><input type="checkbox" name="tags" value="情绪" /><span>🌙 情绪</span></label>
+                <label><input type="checkbox" name="tags" value="感谢" /><span>🌼 感谢</span></label>
+                <label><input type="checkbox" name="tags" value="寄语" /><span>💌 寄语</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field-block audio-field">
+              <label class="field-label" for="audio-file">想用声音表达吗？ <span>选填 · MP3 / WAV / WebM，最大 2MB</span></label>
+              <div class="audio-controls">
+                <label class="button button-outline upload-button" for="audio-file">＋ 上传语音</label>
+                <input class="sr-only" id="audio-file" type="file" accept="audio/mpeg,audio/wav,audio/webm,audio/ogg,.mp3,.wav,.webm" />
+                <button class="button button-outline" id="record-button" type="button">◉ 开始录音</button>
+                <span id="audio-status" class="audio-status">录音需授权麦克风</span>
+              </div>
+              <audio id="audio-preview" class="hidden" controls></audio>
+            </div>
+
+            <fieldset class="privacy-field">
+              <legend>这封信的可见范围</legend>
+              <label class="privacy-option selected" data-visibility="private">
+                <input type="radio" name="visibility" value="private" checked />
+                <span class="privacy-icon">♧</span><span><strong>仅心理委员可见</strong><small>用于期末汇总，不会出现在树洞墙</small></span>
+                <span class="privacy-check">✓</span>
+              </label>
+              <label class="privacy-option" data-visibility="public">
+                <input type="radio" name="visibility" value="public" />
+                <span class="privacy-icon">✿</span><span><strong>允许公开在树洞墙</strong><small>公开前请确认内容不含自己或他人敏感信息</small></span>
+                <span class="privacy-check">✓</span>
+              </label>
+            </fieldset>
+            <p class="form-error hidden" id="form-error" role="alert"></p>
+            <button class="button button-primary submit-button" type="submit">把这份心意交给树洞 <span aria-hidden="true">→</span></button>
+            <p class="form-footnote">提交即表示你已阅读下方的互助说明。请勿填写真实姓名、联系方式等敏感信息。</p>
+          </form>
+        </section>
+
+        <section class="closing-note" aria-label="给同学的话">
+          <span class="closing-star" aria-hidden="true">✧</span>
+          <p>“你不必一下子变得闪闪发光，<br class="mobile-break" />只要记得，<em>你一直都在好好长大。</em>”</p>
+          <span class="closing-by">—— 写给每一个认真生活的你</span>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-brand"><span class="brand-mark" aria-hidden="true">✦</span> 心语树洞</div>
+        <p>本网站仅用于班级心理健康互助，非专业心理咨询；如遇紧急情况请联系学校心理中心或拨打心理援助热线 <strong>12356</strong>（服务时间及覆盖情况以当地为准）。</p>
+        <span class="footer-copy">愿每颗心，都有被听见的地方。</span>
+      </footer>
+    </div>
+
+    <dialog id="thanks-dialog" class="modal">
+      <div class="modal-content">
+        <button class="modal-close" type="button" data-close="thanks-dialog" aria-label="关闭">×</button>
+        <div class="modal-flower">✿</div>
+        <p class="eyebrow">YOUR WORDS MATTER</p>
+        <h2>谢谢你，愿意分享。</h2>
+        <p>这份心意已经收好。愿你在需要的时候，也记得向身边可信任的人求助。</p>
+        <div class="crisis-card"><strong>需要即时帮助？</strong><span>请联系学校心理中心或拨打心理援助热线 <b>12356</b>。如有紧急危险，请联系当地急救/紧急服务及可信任的成年人。</span></div>
+        <button class="button button-primary modal-done" type="button" data-close="thanks-dialog">我知道了</button>
+      </div>
+    </dialog>
+
+    <dialog id="admin-dialog" class="modal admin-modal">
+      <div class="modal-content admin-content">
+        <button class="modal-close" type="button" data-close="admin-dialog" aria-label="关闭">×</button>
+        <div id="admin-login">
+          <p class="eyebrow">FOR CLASS COUNSELOR</p>
+          <h2>心理委员后台</h2>
+          <p>请使用管理凭证登录。演示模式密码仅在此浏览器本地验证，不适用于真实隐私数据。</p>
+          <form id="admin-login-form">
+            <div id="admin-email-row" class="hidden">
+              <label class="field-label" for="admin-email">心理委员 Supabase Auth 邮箱</label>
+              <input id="admin-email" type="email" autocomplete="username" />
+            </div>
+            <label class="field-label" for="admin-password">演示密码</label>
+            <input id="admin-password" type="password" autocomplete="current-password" required />
+            <p class="form-error hidden" id="admin-error" role="alert"></p>
+            <button class="button button-primary submit-button" type="submit">进入后台 <span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+        <div id="admin-panel" class="hidden">
+          <div class="admin-heading"><div><p class="eyebrow">CLASS COUNSELOR</p><h2>来信管理</h2></div><button id="admin-logout" class="button button-quiet" type="button">退出</button></div>
+          <p class="admin-warning">演示模式数据保存在当前浏览器。请勿把此模式用于真实敏感信息。</p>
+          <div class="admin-tools">
+            <label class="sr-only" for="admin-filter">按可见范围筛选</label>
+            <select id="admin-filter"><option value="all">全部范围</option><option value="public">公开</option><option value="private">仅委员可见</option></select>
+            <label class="sr-only" for="admin-identity-filter">按身份筛选</label>
+            <select id="admin-identity-filter"><option value="all">全部身份</option><option value="anonymous">匿名</option><option value="named">实名/昵称</option></select>
+            <label class="sr-only" for="admin-tag-filter">按标签筛选</label>
+            <select id="admin-tag-filter"><option value="all">全部标签</option><option>学习</option><option>人际</option><option>情绪</option><option>感谢</option><option>寄语</option></select>
+            <label class="sr-only" for="admin-sort">按时间排序</label>
+            <select id="admin-sort"><option value="newest">最新优先</option><option value="oldest">最早优先</option></select>
+            <button class="button button-outline export-button" data-export="csv" type="button">导出 CSV</button>
+            <button class="button button-outline export-button" data-export="md" type="button">导出 Markdown</button>
+            <button class="button button-outline export-button" data-export="txt" type="button">导出 TXT</button>
+          </div>
+          <div class="admin-entries" id="admin-entries"></div>
+        </div>
+      </div>
+    </dialog>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
